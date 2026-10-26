@@ -26,7 +26,8 @@ const resume: Section[] = [
           "International General Certificate of Secondary Education (IGCSE) and International Baccalaureate Diploma Programme (IBDP)",
           "IGCSE: 10/10 7s (school), 6/6 A*",
           "Relevant Coursework (IBDP): HL Mathematics: Analysis & Approaches, HL Sports Exercise and Health Science, HL Physics, SL English Literature, SL Spanish B, SL Economics",
-          "Certificates of Commendation for Additional Mathematics, Economics, and Coordinated Sciences – for outstanding effort, high achievement, and consistent top performance",
+          "Grade 11 Academic Awards (2026): Physics, Sports Exercise and Health Science (HL), Spanish B SL",
+      "Certificates of Commendation for Additional Mathematics, Economics, and Coordinated Sciences – for outstanding effort, high achievement, and consistent top performance",
           "Top grade (7) awarded by school for all 10 subjects taken",
           "A* awarded in all subjects taken: Additional Mathematics (99 percentile), Cambridge International Mathematics (97 percentile), Economics (97 percentile), Co-ordinated Science Double Award (97 percentile), Physical Education (91 percentile)",
         ],
@@ -43,7 +44,8 @@ const resume: Section[] = [
       "Two-time Champion – MPL Junior League, UWCSEA",
       "GCSE Physical Education Academic Award: sole recipient of award for highest academic performance in subject across course",
       "IGCSE Certificates of Commendation: Additional Mathematics, Economics (×2), and Coordinated Sciences – for outstanding effort, high achievement, consistent top performance and academic excellence throughout course",
-      "Sigma Xi Scientific Research Honor Society: one of few high school students internationally to be elected associate member of Sigma Xi, the world's largest general scientific research honor society. Recognised for original sports analytics research analysing ~140,000 IPL deliveries using Hawk-Eye ball-tracking data",
+      "Sigma Xi Scientific Research Honor Society (2026): one of few high school students internationally to be elected associate member of Sigma Xi, the world's largest general scientific research honor society. Recognised for original sports analytics research analysing ~140,000 IPL deliveries using Hawk-Eye ball-tracking data",
+      "Grade 11 Academic Awards, UWCSEA Dover (July 2026) – Physics, Sports Exercise and Health Science (HL), and Spanish B SL: presented to students with the highest academic attainment in Grade 11 and a consistently excellent approach to learning",
       "Phoenix Roll of Honour – Cricket | UWCSEA Dover, 2026: inducted into UWCSEA's Phoenix Roll of Honour for Cricket, recognising outstanding sporting achievement and contribution. One of 3 students selected for cricket",
     ],
   },
@@ -84,6 +86,8 @@ const resume: Section[] = [
             bullets: [
               "Tasked with ensuring smooth coordination of workshop logistics such as making speaker arrangements and preparing materials",
               "Assisting in organisation of Shark Tank Capstone Event and Launch Event; collaborating with Marketing and Communications officers to elevate event operations",
+              "Program grew from 100+ students and 17 teams (2025) to 250+ students, 60+ teams and 45 mentors (2026)",
+              "Awarded the SSEP 2026 Certificate of Leadership",
               "Supervising set-up and breakdown of event activities",
               "Collecting feedback from participants on events and ensuring feedback is incorporated into the Program",
             ],
@@ -138,7 +142,7 @@ const resume: Section[] = [
         ],
       },
       {
-        title: "Operations Intern, Staff Training College – Bank of India",
+        title: "Operations Intern, Staff Training College, Noida – Bank of India",
         date: "Dec 2025 – Jan 2026",
         bullets: [
           "Coordinated daily operations for a residential banking training facility serving 130+ trainees across 7 concurrent classrooms, managing room allocations, batch sequencing, and attendance tracking to maintain uninterrupted program delivery",
@@ -150,7 +154,8 @@ const resume: Section[] = [
         title: "Data Analyst Intern – Odisha FC (Indian Super League)",
         date: "Apr – Jun 2025",
         bullets: [
-          "Assisted Head of Scouting & Performance Analysis to clean and analyse two seasons of player data",
+          "Assisted Head of Scouting & Performance Analysis to clean and analyse two seasons of player data (2023/24 and 2024/25) using Wyscout",
+          "Delivered the best player in each of 7 positions, a ball-playing centre-back model, and a ranking of the most creative attacking midfielders",
           "Analysed 2 seasons across 7 positions; built role-weighted ranking logic (1,000-min threshold, per-90 metrics, custom ratios) in Excel to deliver 3 scouting briefs",
           "Developed dynamic Excel dashboards using XLOOKUP, RANK, and nested logic for data-driven player selections",
         ],
@@ -165,7 +170,7 @@ const resume: Section[] = [
           "Focused on underserved communities by enabling access through minimal data input and intuitive UX; project supports ongoing research on performance improvement through accessible analytics",
           "Adopted by STEAM IT Foundation across 95 partner schools; platform now supports 500+ student-athletes using data to guide training, selection & match strategy",
           "Project won a CREST Gold Award",
-          "In active discussions with CricHeroes, the world's largest grassroots cricket platform, to integrate Cricscore+ features and expand equitable access to performance analytics",
+          "Product and analytics collaboration with CricHeroes, the world's largest grassroots cricket platform (50M+ cricketers), to evaluate Cricscore+ and integrate parts of it; in a formal evaluation and pilot, its Efficiency Score combined with CricHeroes' Pressure Index and Impact Score reached the predictive accuracy of their MVP 2.0",
         ],
       },
       {
@@ -173,7 +178,8 @@ const resume: Section[] = [
         date: "Jul 2026",
         bullets: [
           "Selected for the Wharton Moneyball Academy, a three-week on-campus summer program at the University of Pennsylvania (6–26 July 2026) focused on advanced sports analytics",
-          "Placed 1st in the program's research competition, developing a LaLiga expected-goals (xG) model in R to evaluate player and team finishing performance",
+          "Placed 1st in the program's research competition with “The Price of Playing Booked: Yellow Cards and CDM Value in La Liga” – built an expected-goals (xG) model and xG-weighted action values from Wyscout event data to measure what a first yellow card costs a defensive midfielder",
+          "Found booked CDMs take 2.8 fewer duels per 90 but win 15.6 percentage points more of them, at a net cost of −0.054 xG differential per 90 (p = 0.04) – a yellow card alone does not justify a substitution",
           "Work published in Rookie Review; expansion submitted to the Wharton Sports Analytics Journal",
         ],
       },
@@ -188,7 +194,8 @@ const resume: Section[] = [
         bullets: [
           "U19 High Performance Program (HPP) Member, Singapore Cricket Association",
           "Men's National Team Member, Singapore Cricket Association",
-          "Selected Senior Men's National Squad Member – ACC Men's Premier Cup 2026",
+          "Selected Senior Men's National Squad Member – ACC Men's Premier Cup 2026, Kuala Lumpur (28 Aug – 13 Sep 2026)",
+          "Selected Singapore National Men's Team – Singa Select XI vs KIOC Men's Tour of Singapore Series (Feb 2026)",
           "Selected Senior Men's National Squad Member – Asia Pacific Cricket Champions Trophy 2026",
           "Selected U19 National Squad Member – ACC U19 Men's Premier Cup",
           "Selected U16 National Squad Member / Vice-Captain – ACC Men's U16 East Zone Cup",
@@ -269,6 +276,11 @@ const resume: Section[] = [
           "Represented DPRK in the Disarmament and International Security Committee (DISEC), contributing to discussions on global arms control",
           "Represented Mauritania in the United Nations Security Council, debating pressing global security issues",
         ],
+      },
+      {
+        title: "UN Night Bhangra – UWCSEA Dover",
+        date: "2025 – 2026",
+        bullets: ["Producer of the Bhangra performance at UN Night 2026", "Performer in the Bhangra performance at UN Night 2025"],
       },
     ],
   },

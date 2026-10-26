@@ -9,6 +9,7 @@ const links = [
   { to: "/projects", label: "Projects" },
   { to: "/cricket", label: "Cricket" },
   { to: "/community", label: "Community" },
+  { to: "/gallery", label: "Gallery" },
   { to: "/resume", label: "Résumé" },
   { to: "/contact", label: "Contact" },
 ] as const;
@@ -38,7 +39,7 @@ export function Nav() {
         <Link to="/" className="font-serif text-lg tracking-tight">
           Yuvaan<span className="text-accent">.</span>
         </Link>
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav className="hidden xl:flex items-center gap-7">
           {links.map((l) => (
             <Link
               key={l.to}
@@ -50,20 +51,20 @@ export function Nav() {
             </Link>
           ))}
         </nav>
-        <Link to="/contact" className="hidden lg:inline-flex items-center gap-2 text-[13px] tracking-wide">
+        <Link to="/contact" className="hidden xl:inline-flex items-center gap-2 text-[13px] tracking-wide">
           <span className="size-1.5 rounded-full bg-accent animate-pulse" /> Available
         </Link>
         <button
           aria-label="Menu"
           onClick={() => setOpen((s) => !s)}
-          className="lg:hidden size-9 flex flex-col items-center justify-center gap-1.5"
+          className="xl:hidden size-9 flex flex-col items-center justify-center gap-1.5"
         >
           <span className={`block h-px w-5 bg-ink transition-transform ${open ? "translate-y-[3px] rotate-45" : ""}`} />
           <span className={`block h-px w-5 bg-ink transition-transform ${open ? "-translate-y-[3px] -rotate-45" : ""}`} />
         </button>
       </div>
       {open && (
-        <div className="lg:hidden border-t border-border bg-white">
+        <div className="xl:hidden border-t border-border bg-white">
           <div className="px-6 py-6 flex flex-col gap-4">
             {links.map((l) => (
               <Link key={l.to} to={l.to} className="font-serif text-2xl" activeProps={{ className: "text-accent" }}>

@@ -3,9 +3,10 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Reveal, RevealText } from "@/components/Reveal";
 import { Counter } from "@/components/Counter";
-import portrait from "@/assets/yuvaan-portrait.jpg";
-import pitch from "@/assets/cricket-pitch.jpg";
-import bowling from "@/assets/bowling-action.jpg";
+import { Gallery, Figure } from "@/components/Gallery";
+import { media } from "@/lib/media";
+import explainerPdf from "@/assets/docs/wicket-hotspot-explainer.pdf?url";
+import paperPdf from "@/assets/docs/good-length-outside-off.pdf?url";
 
 /* ---------------- HERO ---------------- */
 export function Hero() {
@@ -59,10 +60,10 @@ export function Hero() {
             transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
             className="relative aspect-[4/5] w-full max-w-[480px] ml-auto overflow-hidden bg-surface"
           >
-            <img src={portrait} alt="Portrait of Yuvaan Pandey" width={896} height={1120} className="absolute inset-0 size-full object-cover grayscale" />
-            <div className="absolute inset-0 bg-gradient-to-t from-white/40 via-transparent to-transparent" />
-            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white mix-blend-difference">
-              <div className="type-mono">N° 01 — Portrait</div>
+            <img src={media.mensPhotoshoot.src} alt={media.mensPhotoshoot.alt} width={media.mensPhotoshoot.w} height={media.mensPhotoshoot.h} className="absolute inset-0 size-full object-cover object-top" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
+            <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
+              <div className="type-mono">N° 01 — Singapore Men's National Team</div>
               <div className="type-mono">SG / 2026</div>
             </div>
           </motion.div>
@@ -83,7 +84,7 @@ export function Hero() {
 
 /* ---------------- MARQUEE ---------------- */
 export function Marquee() {
-  const items = ["Singapore National Cricket", "UWCSEA Dover", "Sports Analytics", "Sigma Xi", "SMO Platinum", "Wharton Moneyball Academy", "Odisha FC", "Cricscore+", "Stories From The Stumps", "Awaaz Do", "Ummeed Global Concern"];
+  const items = ["Singapore National Cricket", "UWCSEA Dover", "Sports Analytics", "Sigma Xi", "icSPORTS 2026", "CREST Gold × 2", "SMO Platinum", "Wharton Moneyball Academy", "Odisha FC", "Cricscore+ × CricHeroes", "Stories From The Stumps", "Awaaz Do", "Ummeed Global Concern", "UN Night Bhangra"];
   return (
     <section aria-hidden className="border-y border-border py-6 overflow-hidden marquee-fade">
       <motion.div
@@ -168,6 +169,7 @@ export const pages = [
   { to: "/projects", label: "Projects", d: "Cricscore+, Awaaz Do, internships." },
   { to: "/cricket", label: "Cricket", d: "From school grounds to national colours." },
   { to: "/community", label: "Community", d: "Sport as service." },
+  { to: "/gallery", label: "Gallery", d: "National colours, film sets and stage lights." },
   { to: "/resume", label: "Résumé", d: "The full résumé, on one page." },
 ] as const;
 
@@ -179,11 +181,11 @@ export function Explore() {
           <span className="type-eyebrow">Explore</span>
           <h2 className="type-h2 mt-6">Go <em className="font-display">deeper.</em></h2>
         </Reveal>
-        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
+        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
           {pages.map((p, i) => (
             <Reveal key={p.to} delay={i * 0.04} className="h-full">
               <Link to={p.to} className="group bg-white p-8 h-full min-h-[200px] flex flex-col justify-between transition-colors hover:bg-ink hover:text-white">
-                <div className="type-mono opacity-60">0{i + 1}</div>
+                <div className="type-mono opacity-60">{String(i + 1).padStart(2, "0")}</div>
                 <div>
                   <h3 className="font-serif text-3xl flex items-center justify-between">
                     {p.label}
@@ -211,6 +213,7 @@ export function Education() {
     "SL Spanish B",
   ];
   const commendations = ["Additional Mathematics", "Economics (×2)", "Coordinated Sciences"];
+  const g11Awards = ["Physics", "Sports, Exercise & Health Science (HL)", "Spanish B SL"];
 
   return (
     <section className="bg-surface py-28 md:py-36 px-6 md:px-12">
@@ -247,9 +250,20 @@ export function Education() {
               ))}
             </div>
             <div className="mt-8">
-              <div className="type-mono text-muted-foreground mb-3">Certificates of Commendation</div>
+              <div className="type-mono text-muted-foreground mb-3">Grade 11 Academic Awards · July 2026</div>
               <div className="flex flex-wrap gap-3">
-                {commendations.map((c) => (
+                {g11Awards.map((c) => (
+                  <span key={c} className="px-4 py-2 bg-ink text-white rounded-full text-sm">{c}</span>
+                ))}
+              </div>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Presented to students with the highest academic attainment in Grade 11 and a consistently excellent approach to learning.
+              </p>
+            </div>
+            <div className="mt-8">
+              <div className="type-mono text-muted-foreground mb-3">IGCSE Commendations & Awards · 2024–25</div>
+              <div className="flex flex-wrap gap-3">
+                {[...commendations, "GCSE PE Academic Award"].map((c) => (
                   <span key={c} className="px-4 py-2 border border-ink/15 rounded-full text-sm">{c}</span>
                 ))}
               </div>
@@ -264,10 +278,12 @@ export function Education() {
 /* ---------------- ACHIEVEMENTS ---------------- */
 export function Achievements() {
   const items = [
-    { t: "Sigma Xi Associate Member", d: "One of few high school students internationally elected to the world's largest general scientific research honor society — for original research on ~140,000 IPL deliveries.", tall: true },
+    { t: "Sigma Xi Associate Member", d: "Elected in 2026 to the world's largest general scientific research honor society — membership by nomination only — for original research on ~140,000 IPL deliveries.", tall: true },
+    { t: "Grade 11 Academic Awards × 3", d: "Physics, Sports, Exercise & Health Science (HL) and Spanish B SL, UWCSEA 2026 — for the highest academic attainment in Grade 11.", tall: false },
     { t: "SMO Platinum", d: "Singapore Mathematical Olympiad — top student mathematicians nationwide.", tall: false },
     { t: "Phoenix Roll of Honour", d: "Cricket, UWCSEA Dover 2026. One of 3 students selected across the cricket program.", tall: false },
-    { t: "Best Documentary × 4", d: "Awaaz Do — Kookai, Blue Bird, Asian Independent and Rameshwaram International Film Festivals. Best Director at Sundarban and Rameshwaram.", tall: true },
+    { t: "Best Documentary × 4", d: "Awaaz Do — Kookai, Blue Bird, Asian Independent and Rameshwaram International Film Festivals. Best Director at Sundarban and Rameshwaram; Outstanding Achievement at Sundarban.", tall: true },
+    { t: "Published at icSPORTS 2026", d: "Follow-up ball-tracking manuscript accepted and presented in October 2026 — one of the only high schoolers to publish at the conference.", tall: false },
     { t: "1st Place, Wharton Moneyball Academy", d: "Research competition, University of Pennsylvania, July 2026.", tall: false },
     { t: "CREST Gold Award × 2", d: "For the IPL ball-tracking study and the Cricscore+ platform.", tall: false },
     { t: "Player of the Final & Best Bowler", d: "SCA JID U15 League 2024 — including a five-wicket semi-final haul and a match-winning final.", tall: true },
@@ -275,7 +291,11 @@ export function Achievements() {
     { t: "Team MVP", d: "KRS Tour to Jamshedpur 2023–24 — consistent high-impact play.", tall: false },
     { t: "Two-time MPL Champion", d: "MPL Junior League, UWCSEA.", tall: false },
     { t: "GCSE PE Academic Award", d: "Sole recipient — highest academic performance across course.", tall: false },
-    { t: "National Cricket Representation", d: "Singapore U16 (Vice-Captain), U19 and Senior Men's Squad selections.", tall: true },
+    { t: "National Cricket Representation", d: "Singapore U16 (Vice-Captain), U19 and Senior Men's National Team — including the ACC Men's Premier Cup 2026 in Kuala Lumpur.", tall: true },
+  ];
+  const certificates = [
+    media.crestResearch, media.crestCricscore, media.awardBlueBird, media.awardAiffDoc,
+    media.awardSundarbanDirector, media.awardSundarbanOutstanding, media.awardAiffDirector, media.ssepLeadership, media.peAward,
   ];
   return (
     <section id="achievements" className="py-28 md:py-40 px-6 md:px-12">
@@ -301,6 +321,14 @@ export function Achievements() {
             </Reveal>
           ))}
         </div>
+
+        <Reveal className="mt-24 border-t border-border pt-12">
+          <span className="type-eyebrow">Certificates</span>
+          <h3 className="font-serif text-3xl md:text-4xl mt-4">On paper.</h3>
+        </Reveal>
+        <div className="mt-10">
+          <Gallery photos={certificates} columns={3} />
+        </div>
       </div>
     </section>
   );
@@ -313,7 +341,8 @@ export function Leadership() {
     { role: "Captain", org: "Knight Riders Sports U15", date: "Nov 2024", impact: "Led team to finals in nationwide SCA JID U15 League. Player of the Final + Best Bowler of Tournament." },
     { role: "Co-Captain", org: "UWCSEA U16A Basketball", date: "2024 — 2025", impact: "On-court leadership and team coordination across league and inter-school competitions." },
     { role: "Chair", org: "Ummeed Global Concern", date: "Nov 2025 — Present", impact: "Lead service initiative supporting children with developmental disabilities in Mumbai." },
-    { role: "Workshop & Event Coordinator", org: "Socially Sustainable Entrepreneurship Program", date: "2025 — Present", impact: "Coordinate logistics for Shark Tank Capstone and Launch Events; collaborate with Marketing leads." },
+    { role: "Producer", org: "UN Night Bhangra · UWCSEA", date: "2026", impact: "Produced the Bhangra performance for UWCSEA's UN Night, a year after dancing in it as a performer in 2025." },
+    { role: "Workshop & Event Coordinator", org: "Socially Sustainable Entrepreneurship Program", date: "2025 — Present", impact: "Student Leadership Team for a program that grew from 100+ students and 17 teams (2025) to 250+ students, 60+ teams and 45 mentors (2026). Coordinate workshop speakers, the Launch and the Shark Tank Capstone. Awarded the SSEP Certificate of Leadership." },
     { role: "Chief Financial Officer", org: "SSEP · Community Creators School Team", date: "2024 — 2025", impact: "Built the full financial plan for an accessible community basketball league — budgets, cost projections and trade-offs between inclusion and sustainability." },
   ];
   return (
@@ -344,38 +373,137 @@ export function Leadership() {
   );
 }
 
+/* ---------------- BHANGRA ---------------- */
+export function Bhangra() {
+  const years = [
+    { y: "2025", role: "Performer", photos: [media.bhangra2025Stage, media.bhangra2025Final, media.bhangra2025Group, media.bhangra2025Sign, media.bhangra2025Stairs, media.bhangra2025Boys] },
+    { y: "2026", role: "Producer", photos: [media.bhangra2026Final, media.bhangra2026Group, media.bhangra2026Producer, media.bhangra2026Lift, media.bhangra2026Selfie, media.bhangra2026Boys] },
+  ];
+  return (
+    <section id="bhangra" className="bg-ink text-white py-28 md:py-40 px-6 md:px-12 relative grain">
+      <div className="mx-auto max-w-[1400px] relative">
+        <Reveal className="grid lg:grid-cols-12 gap-10 items-end">
+          <div className="lg:col-span-7">
+            <span className="type-eyebrow text-white/60">On Stage — UN Night</span>
+            <h2 className="type-h2 mt-6">From the line-up to <em className="font-display">running the show.</em></h2>
+          </div>
+          <p className="lg:col-span-5 text-white/70">
+            Yuvaan danced in the Bhangra performance at UWCSEA's UN Night in 2025, then came back in 2026
+            as its producer.
+          </p>
+        </Reveal>
+        {years.map((yr) => (
+          <div key={yr.y} className="mt-20">
+            <Reveal className="flex items-baseline gap-6 border-t border-white/15 pt-6 mb-8">
+              <span className="font-serif italic text-accent text-3xl">{yr.y}</span>
+              <span className="type-mono text-white/60">{yr.role}</span>
+            </Reveal>
+            <Gallery photos={yr.photos} columns={3} dark />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /* ---------------- RESEARCH ---------------- */
 export function Research() {
+  const ladder = [
+    { k: "Location only", d: "Where the ball landed", v: 1.19 },
+    { k: "Situation only", d: "Pace or spin, stage of innings, score", v: 1.61 },
+    { k: "Both", d: "Location + situation", v: 1.72 },
+  ];
   return (
     <section id="research" className="py-28 md:py-40 px-6 md:px-12">
       <div className="mx-auto max-w-[1400px]">
         <Reveal>
           <span className="type-eyebrow">05 — Research</span>
-          <h2 className="type-h2 mt-6 max-w-4xl">IPL Ball Tracking <em className="font-display">Performance Study.</em></h2>
+          <h2 className="type-h2 mt-6 max-w-4xl">Is cricket's favourite <em className="font-display">wicket zone real?</em></h2>
         </Reveal>
 
         <div className="mt-14 grid lg:grid-cols-12 gap-12 items-start">
           <Reveal className="lg:col-span-5">
             <p className="type-body">
-              An original sports analytics study analysing ~140,000 IPL deliveries from Hawk-Eye tracking data
-              to interrogate the widely-taught <span className="text-ink">"good length outside off"</span> bowling strategy.
+              Every coach teaches it: land the ball on a <span className="text-ink">good length, just outside off stump</span>,
+              and wickets will come. Dismissals really do cluster there — but bowlers don't aim there at random. Is the
+              zone dangerous, or is it just where the ball lands when the match is?
+            </p>
+            <p className="type-body mt-6">
+              Two studies on official Hawk-Eye ball-tracking data from the IPL set out to separate the spot from the situation.
             </p>
             <ul className="mt-8 space-y-3 type-body">
-              {["Generalized Additive Model (GAM)", "Spatial analysis", "Ball location vs match context", "Hawk-Eye data pipeline"].map((x) => (
+              {["Generalized Additive Models (GAM)", "Kernel density & zone-based wicket rates", "Match-grouped cross-validation", "Calibrated next-ball wicket probability"].map((x) => (
                 <li key={x} className="flex items-center gap-3">
                   <span className="size-1.5 rounded-full bg-accent" /> {x}
                 </li>
               ))}
             </ul>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <a href={explainerPdf} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-3 bg-ink text-white text-sm tracking-wide hover:bg-accent transition-colors">
+                Read the plain-language explainer ↗
+              </a>
+              <a href={paperPdf} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-3 border border-ink text-sm tracking-wide hover:bg-ink hover:text-white transition-colors">
+                Read the paper (PDF) ↗
+              </a>
+            </div>
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-7">
             <div className="grid grid-cols-3 gap-6">
-              <Stat big={<><Counter to={140000} />+</>} label="Deliveries Analyzed" />
-              <Stat big={<><Counter to={6} duration={1.4} />%</>} label="Higher Wicket Probability" />
-              <Stat big={<>~<Counter to={13} duration={1.4} />%</>} label="Good-Length Effect Above Avg." />
+              <Stat big={<Counter to={135174} />} label="IPL Deliveries Modelled" />
+              <Stat big={<Counter to={628} duration={1.4} />} label="IPL Matches" />
+              <Stat big={<>+<Counter to={13} duration={1.4} />%</>} label="Zone Effect, Held-Out" />
             </div>
             <PitchHeatmap />
+          </Reveal>
+        </div>
+
+        <div className="mt-24 grid lg:grid-cols-12 gap-12 items-start">
+          <Reveal className="lg:col-span-5">
+            <span className="type-mono text-accent">Study 02 · icSPORTS 2026</span>
+            <h3 className="font-serif text-3xl md:text-4xl mt-4 leading-tight">Three models, one test.</h3>
+            <p className="type-body mt-6">
+              Each model had to pick out wicket balls in matches it had never seen. Wickets come about once every 21 balls,
+              so random guessing scores 1×. If the landing spot carries information of its own, adding it to the situation should help.
+            </p>
+            <p className="type-body mt-6">
+              It does — but only a little. Balls in the zone take wickets <span className="text-ink">5.3%</span> of the time
+              against <span className="text-ink">4.7%</span> for an average ball, even though the situation alone predicts slightly
+              fewer. The biggest single factor is timing: wickets are roughly twice as likely in the closing overs.
+            </p>
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-7">
+            <div className="border border-border p-6 md:p-8 bg-white">
+              <div className="flex items-center justify-between mb-6">
+                <div className="type-mono">Fig. 02 — Better than guessing at spotting wicket balls</div>
+                <div className="type-mono text-muted-foreground">1× = random</div>
+              </div>
+              <div className="space-y-6">
+                {ladder.map((m, i) => (
+                  <div key={m.k}>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <div>
+                        <span className="font-serif text-xl">{m.k}</span>
+                        <span className="ml-3 text-sm text-muted-foreground">{m.d}</span>
+                      </div>
+                      <span className="font-serif text-2xl">{m.v.toFixed(2)}×</span>
+                    </div>
+                    <div className="mt-2 h-3 bg-surface">
+                      <motion.div
+                        className={i === 2 ? "h-full bg-ink" : "h-full bg-accent"}
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${(m.v / 2) * 100}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1.2, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-6 text-sm text-muted-foreground">
+                Average precision relative to the 4.7% base rate, match-grouped cross-validation. Replicated on 213,078 ODI deliveries.
+              </p>
+            </div>
           </Reveal>
         </div>
 
@@ -383,7 +511,7 @@ export function Research() {
           <div className="grid lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-1 type-mono text-accent">Key Finding</div>
             <p className="lg:col-span-11 font-display italic text-3xl md:text-5xl leading-tight text-ink">
-              "Traditional cricket wisdom doesn't always align with statistical reality."
+              "Where you bowl is a small edge. When you bowl — and what's happening in the match — is most of the story."
             </p>
           </div>
         </Reveal>
@@ -392,7 +520,7 @@ export function Research() {
           {[
             { k: "Published", v: "National High School Journal of Science" },
             { k: "Presented", v: "icSPORTS Conference, October 2026" },
-            { k: "Recognised", v: "Sigma Xi Associate Membership" },
+            { k: "Recognised", v: "Sigma Xi Associate Membership, 2026" },
             { k: "Awarded", v: "CREST Gold Award" },
           ].map((p) => (
             <Reveal key={p.k} className="bg-white p-6 h-full">
@@ -400,6 +528,35 @@ export function Research() {
               <div className="font-serif text-xl mt-2">{p.v}</div>
             </Reveal>
           ))}
+        </div>
+
+        <div className="mt-28 grid lg:grid-cols-12 gap-12 items-start border-t border-border pt-16">
+          <Reveal className="lg:col-span-5">
+            <span className="type-mono text-accent">Wharton Moneyball Academy · July 2026</span>
+            <h3 className="font-serif text-3xl md:text-4xl mt-4 leading-tight">
+              The Price of Playing Booked: <em className="font-display">Yellow Cards and CDM Value in La Liga.</em>
+            </h3>
+            <p className="type-body mt-6">
+              Should coaches substitute a defensive midfielder after a first yellow card? Using Wyscout event data for La Liga 2017–18,
+              the team built an expected-goals model and a regression that prices every on-ball action in xG — then compared each
+              player's booked and unbooked minutes.
+            </p>
+            <p className="mt-4 text-sm text-muted-foreground">With Harish Anand, Theodore Kim, Milo Lin and Alexandre Meiler · 1st place, research competition.</p>
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-7">
+            <div className="grid grid-cols-3 gap-6">
+              <Stat big={<>−2.8</>} label="Duels per 90 after a first yellow" />
+              <Stat big={<>+15.6</>} label="Pct-point rise in duel win rate" />
+              <Stat big={<>−0.054</>} label="xG differential per 90 (p = 0.04)" />
+            </div>
+            <div className="mt-6 p-6 bg-surface">
+              <div className="type-mono text-accent">Answer</div>
+              <p className="font-serif text-2xl mt-3 leading-snug">
+                A booked CDM defends differently — fewer duels, won more often — but the net cost is roughly one goal per 19 booked matches.
+                A yellow card alone does not justify a substitution.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -462,37 +619,37 @@ export function Projects() {
     {
       tag: "Founder",
       title: "Cricscore+",
-      desc: "Cricket analytics platform for grassroots players. Adopted by STEAM IT Foundation across 95 partner schools, supporting 500+ student-athletes. CREST Gold Award; in active discussions with CricHeroes.",
+      desc: "Cricket scoring and analytics platform for grassroots players. Adopted by STEAM IT Foundation across 95 partner schools, supporting 500+ student-athletes. CREST Gold Award. Now in a product and analytics collaboration with CricHeroes — 50M+ cricketers — where its Efficiency Score, combined with CricHeroes' Pressure Index and Impact Score, reached the predictive accuracy of their MVP 2.0.",
       stack: ["Python", "Firebase", "Flutter", "Flask"],
     },
     {
       tag: "Creator & Podcaster",
       title: "Stories From The Stumps",
-      desc: "Partnership with the Cricket Association for the Blind in India. First and only high schooler to promote the first Blind Women's T20 World Cup — 2.5M+ views, interviews across 6 countries.",
-      stack: ["Content", "Advocacy", "Interviews", "Social"],
+      desc: "Partnership with the Cricket Association for the Blind in India. First and only high schooler to promote the first Blind Women's T20 World Cup — 2.5M+ views, interviews with players, captains and coaches from 6 countries.",
+      stack: ["Podcast", "Advocacy", "Interviews", "Social"],
     },
     {
       tag: "Producer & Director",
       title: "Awaaz Do",
-      desc: "Documentary on the Indian Blind Women's Cricket Team. Best Documentary at 4 international film festivals, Best Director at Sundarban and Rameshwaram, selected for Jagran Film Festival.",
+      desc: "“The World Will Listen” — a documentary on the Indian Blind Women's Cricket Team. Best Documentary at 4 international film festivals, Best Director at Sundarban and Rameshwaram, selected for Jagran Film Festival.",
       stack: ["Documentary", "Fundraising", "Awareness"],
     },
     {
       tag: "1st Place · Research Competition",
       title: "Wharton Moneyball Academy",
-      desc: "Three-week sports analytics program at the University of Pennsylvania. Built a LaLiga expected-goals (xG) model in R; published in Rookie Review, expansion submitted to the Wharton Sports Analytics Journal.",
-      stack: ["R", "xG Modelling", "Football Analytics"],
+      desc: "Three-week sports analytics program at the University of Pennsylvania. Team study on what a first yellow card costs a La Liga defensive midfielder, built on an expected-goals model and xG-weighted action values. Published in Rookie Review; expansion submitted to the Wharton Sports Analytics Journal.",
+      stack: ["R", "xG Modelling", "Regression", "Wyscout"],
     },
     {
       tag: "Data Analyst Intern",
       title: "Odisha FC · Indian Super League",
-      desc: "Two seasons across 7 positions analysed for the Head of Scouting. Role-weighted ranking logic (per-90 metrics, 1,000-min threshold) and dynamic Excel dashboards delivering 3 scouting briefs.",
-      stack: ["Scouting", "Ranking Models", "Excel", "XLOOKUP"],
+      desc: "Two seasons (2023–25) across 7 positions for the Performance Analysis & Scouting department. Position-specific ranking models (1,000-minute threshold, per-90 metrics, custom ratios, weighted scoring) delivered the best player per position, a ball-playing centre-back model and the league's most creative attacking midfielders.",
+      stack: ["Wyscout", "Ranking Models", "Excel", "XLOOKUP"],
     },
     {
       tag: "Operations Intern",
-      title: "Bank of India · Staff Training College",
-      desc: "Coordinated daily operations for 130+ trainees across 7 concurrent classrooms. Resolved scheduling crisis affecting 80+ trainees; reduced wait times 15–20%.",
+      title: "Bank of India · Staff Training College, Noida",
+      desc: "Coordinated daily operations for 130+ trainees across 7 concurrent classrooms. Resolved a disruption affecting 80+ trainees unprompted; designed a two-lane check-in system that cut peak waits 15–20% and a coordination grid still used after he left.",
       stack: ["Operations", "Process Design", "Scheduling"],
     },
   ];
@@ -530,22 +687,126 @@ export function Projects() {
   );
 }
 
+/* ---------------- AWAAZ DO ---------------- */
+export function AwaazDo() {
+  const laurels = [
+    { a: "Best Documentary", f: "Kookai IFF · Blue Bird FF · Asian Independent FF · Rameshwaram IFF" },
+    { a: "Best Director", f: "Sundarban IFF · Rameshwaram IFF · Finalist, Asian Independent FF" },
+    { a: "Outstanding Achievement", f: "Documentary — Sundarban IFF" },
+    { a: "Official Screening", f: "Jagran Film Festival" },
+  ];
+  return (
+    <section id="awaaz-do" className="py-28 md:py-40 px-6 md:px-12">
+      <div className="mx-auto max-w-[1400px]">
+        <div className="grid lg:grid-cols-12 gap-12 items-start">
+          <Reveal className="lg:col-span-4">
+            <Figure photo={media.awaazPoster} />
+          </Reveal>
+          <Reveal delay={0.1} className="lg:col-span-7 lg:col-start-6">
+            <span className="type-eyebrow">A Film by Yuvaan Pandey</span>
+            <h2 className="type-h2 mt-6">Awaaz Do: <em className="font-display">The World Will Listen.</em></h2>
+            <p className="type-body mt-8">
+              A documentary on the Indian Blind Women's Cricket Team, made to support the team's fundraising and to put
+              their voices in front of a wider audience. It grew out of <span className="text-ink">Stories from the Stumps</span>,
+              Yuvaan's podcast and social series with the Cricket Association for the Blind in India around the first Blind
+              Women's T20 World Cup.
+            </p>
+            <div className="mt-10 grid sm:grid-cols-2 gap-px bg-border border border-border">
+              {laurels.map((l) => (
+                <div key={l.a} className="bg-white p-6">
+                  <div className="font-serif text-2xl">{l.a}</div>
+                  <div className="mt-2 text-sm text-muted-foreground">{l.f}</div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal className="mt-24 flex items-end justify-between flex-wrap gap-4 border-t border-border pt-8">
+          <h3 className="font-serif text-3xl md:text-4xl">Stills & behind the scenes</h3>
+          <span className="type-mono text-muted-foreground">Click any frame to enlarge</span>
+        </Reveal>
+        <div className="mt-10">
+          <Gallery
+            columns={3}
+            photos={[media.awaazStill5, media.awaazStill1, media.awaazBts, media.awaazStill3, media.awaazStill4, media.awaazStill6, media.awaazStill2, media.awaazBts2]}
+          />
+        </div>
+
+        <Reveal className="mt-24 flex items-end justify-between flex-wrap gap-4 border-t border-border pt-8">
+          <h3 className="font-serif text-3xl md:text-4xl">Stories from the Stumps</h3>
+          <span className="type-mono text-muted-foreground">CABI · 2.5M+ views · 6 countries</span>
+        </Reveal>
+        <div className="mt-10">
+          <Gallery columns={3} photos={[media.podcast, media.podcast2, media.somjeet, media.trainStation, media.village]} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- TESTIMONIALS ---------------- */
+export function Testimonials() {
+  const quotes = [
+    {
+      q: "His Efficiency Score worked well alongside our own Pressure Index and Impact Score and in testing the combined system, it reached predictive accuracy of MVP 2.0. … He asks questions as readily as he offers solutions.",
+      n: "Abhishek Desai", r: "Founder & CEO, CricHeroes",
+    },
+    {
+      q: "Very few at the high school level build systems that are adopted, sustained, and trusted at scale. Yuvaan has done so through direct engagement, repeated iteration, and a clear understanding of real-world constraints.",
+      n: "Anjali Kumari", r: "Founder, STEAM IT Foundation",
+    },
+    {
+      q: "His final report was structured, technically rigorous, and practically relevant, the kind of work we continue to reference internally.",
+      n: "Joy Gabriel & Rohan Sharma", r: "Head of Performance Analysis & Scouting · Owner, Odisha FC",
+    },
+    {
+      q: "Yuvaan thinks in systems, takes ownership, and executes with discipline.",
+      n: "Anurag Tripathi", r: "Principal, Staff Training College, Bank of India, Noida",
+    },
+  ];
+  return (
+    <section id="testimonials" className="bg-surface py-28 md:py-40 px-6 md:px-12">
+      <div className="mx-auto max-w-[1400px]">
+        <Reveal>
+          <span className="type-eyebrow">In Their Words</span>
+          <h2 className="type-h2 mt-6 max-w-3xl">What the people he's <em className="font-display">worked with</em> say.</h2>
+        </Reveal>
+        <div className="mt-16 grid md:grid-cols-2 gap-6">
+          {quotes.map((t, i) => (
+            <Reveal key={t.n} delay={i * 0.06} className="h-full">
+              <figure className="bg-white border border-border p-8 md:p-10 h-full flex flex-col justify-between">
+                <blockquote className="font-display italic text-2xl md:text-[28px] leading-snug text-ink">“{t.q}”</blockquote>
+                <figcaption className="mt-8">
+                  <div className="font-serif text-lg">{t.n}</div>
+                  <div className="type-mono text-muted-foreground mt-1">{t.r}</div>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------------- CRICKET ---------------- */
 export function Cricket() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y1 = useTransform(scrollYProgress, [0, 1], ["-10%", "15%"]);
-  const y2 = useTransform(scrollYProgress, [0, 1], ["10%", "-10%"]);
 
   const timeline = [
     { y: "2023", t: "First steps in competitive cricket", d: "MPL Junior League titles · KRS U13/U14 development." },
     { y: "2024", t: "Captain, KRS U15 — Champions", d: "Player of the Final, Best Bowler of Tournament — SCA JID U15." },
-    { y: "Jun 2025", t: "Vice-Captain, Singapore U16", d: "ACC Men's East Zone Cup — runner-up. Hat-trick vs Japan." },
-    { y: "Jul 2025", t: "Singapore U19 — Bilateral T20s", d: "5 wickets in 2 matches @ 5.4 economy." },
     { y: "2024–25", t: "Top Wicket-Taker — SCA Adult Div 2", d: "23 wickets in 9 matches. Youngest in top 50 at age 15/16." },
-    { y: "Nov 2025", t: "Singapore U19 — ACC Premier Cup", d: "Asia Cup qualifiers. Led Singapore with 5 wickets in 3 matches; won 2 of 3." },
+    { y: "Jun 2025", t: "Vice-Captain, Singapore U16", d: "ACC Men's U16 East Zone Cup, Malaysia — runner-up. 16 wickets; hat-trick vs Japan." },
+    { y: "Jul 2025", t: "Singapore U19 — Bilateral T20s", d: "5 wickets in 2 matches @ 5.4 economy." },
     { y: "2025", t: "Singapore XI & Senior Reserve", d: "Singa Dragon Trophy & MB UMZ Trophy. Reserve for T20I Quadrangular & Asia Pacific Champions Trophy." },
-    { y: "2026", t: "Senior Men's National Squad", d: "ACC Men's Premier Cup & Asia Pacific Cricket Champions Trophy. U19 HPP Member. Phoenix Roll of Honour." },
+    { y: "Nov 2025", t: "Singapore U19 — ACC Premier Cup, UAE", d: "Asia Cup qualifiers. Led Singapore with 5 wickets in 3 matches; won 2 of 3." },
+    { y: "Feb 2026", t: "Singapore National Men's Team", d: "Singa Select XI vs KIOC Men's Tour of Singapore Series." },
+    { y: "2026", t: "Senior Men's National Squad", d: "Asia Pacific Cricket Champions Trophy. U19 HPP Member. Phoenix Roll of Honour." },
+    { y: "Aug 2026", t: "ACC Men's Premier Cup, Kuala Lumpur", d: "Selected for the Singapore National Men's Team — training camp from 20 Aug, tournament 28 Aug – 13 Sep." },
   ];
   const stats = [
     { v: 16, l: "Wickets, ACC East Zone Cup" },
@@ -556,17 +817,6 @@ export function Cricket() {
 
   return (
     <section id="cricket" ref={ref} className="relative py-28 md:py-40 px-6 md:px-12 overflow-hidden">
-      <motion.img
-        src={bowling} alt="" aria-hidden width={1200} height={1500} loading="lazy"
-        style={{ y: y1 }}
-        className="hidden lg:block absolute right-0 top-20 w-[36%] max-w-[520px] opacity-95 grayscale"
-      />
-      <motion.img
-        src={pitch} alt="" aria-hidden width={1600} height={900} loading="lazy"
-        style={{ y: y2 }}
-        className="absolute -left-20 bottom-0 w-[60%] max-w-[700px] opacity-10 grayscale pointer-events-none"
-      />
-
       <div className="mx-auto max-w-[1400px] relative">
         <Reveal>
           <span className="type-eyebrow">07 — Cricket Journey</span>
@@ -613,8 +863,39 @@ export function Cricket() {
                 </p>
               </div>
             </Reveal>
+            <motion.div style={{ y: y1 }} className="hidden lg:block mt-12">
+              <Figure photo={media.u19Bowling} />
+            </motion.div>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- CRICKET GALLERY ---------------- */
+export function CricketGallery() {
+  const squads = [
+    { t: "Senior Men's National Team", d: "Singapore Cricket Association", photos: [media.mensBatting, media.mensThrowing, media.mensTeam, media.mensPhotoshootAlt, media.mensWalkout] },
+    { t: "Singapore U19", d: "ACC U19 Men's Premier Cup 2025 · UAE", photos: [media.u19Iran, media.u19Bowling, media.u19Malaysia, media.u19Team, media.u19Squad, media.u19Ceremony, media.u19Plane, media.u19DressingRoom] },
+    { t: "Singapore U16 · Vice-Captain", d: "ACC Men's U16 East Zone Cup 2025 · Malaysia", photos: [media.u16Japan, media.u16Nepal, media.u16Photoshoot, media.u16Team, media.u16Semi, media.u16Final, media.u16Squad, media.u16Coach] },
+  ];
+  return (
+    <section className="bg-surface py-28 md:py-36 px-6 md:px-12">
+      <div className="mx-auto max-w-[1400px]">
+        <Reveal>
+          <span className="type-eyebrow">In Colours</span>
+          <h2 className="type-h2 mt-6">For <em className="font-display">Singapore.</em></h2>
+        </Reveal>
+        {squads.map((s) => (
+          <div key={s.t} className="mt-20">
+            <Reveal className="flex items-baseline justify-between flex-wrap gap-4 border-t border-ink/15 pt-6 mb-8">
+              <h3 className="font-serif text-3xl md:text-4xl">{s.t}</h3>
+              <span className="type-mono text-muted-foreground">{s.d}</span>
+            </Reveal>
+            <Gallery photos={s.photos} columns={3} />
+          </div>
+        ))}
       </div>
     </section>
   );

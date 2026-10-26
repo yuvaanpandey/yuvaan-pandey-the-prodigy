@@ -15,6 +15,7 @@ import { Route as AchievementsRouteImport } from './routes/achievements'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CricketRouteImport } from './routes/cricket'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as LeadershipRouteImport } from './routes/leadership'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ResearchRouteImport } from './routes/research'
@@ -50,6 +51,11 @@ const CricketRoute = CricketRouteImport.update({
   path: '/cricket',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LeadershipRoute = LeadershipRouteImport.update({
   id: '/leadership',
   path: '/leadership',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/cricket': typeof CricketRoute
+  '/gallery': typeof GalleryRoute
   '/leadership': typeof LeadershipRoute
   '/projects': typeof ProjectsRoute
   '/research': typeof ResearchRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/cricket': typeof CricketRoute
+  '/gallery': typeof GalleryRoute
   '/leadership': typeof LeadershipRoute
   '/projects': typeof ProjectsRoute
   '/research': typeof ResearchRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/community': typeof CommunityRoute
   '/contact': typeof ContactRoute
   '/cricket': typeof CricketRoute
+  '/gallery': typeof GalleryRoute
   '/leadership': typeof LeadershipRoute
   '/projects': typeof ProjectsRoute
   '/research': typeof ResearchRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/contact'
     | '/cricket'
+    | '/gallery'
     | '/leadership'
     | '/projects'
     | '/research'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/contact'
     | '/cricket'
+    | '/gallery'
     | '/leadership'
     | '/projects'
     | '/research'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/contact'
     | '/cricket'
+    | '/gallery'
     | '/leadership'
     | '/projects'
     | '/research'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   CommunityRoute: typeof CommunityRoute
   ContactRoute: typeof ContactRoute
   CricketRoute: typeof CricketRoute
+  GalleryRoute: typeof GalleryRoute
   LeadershipRoute: typeof LeadershipRoute
   ProjectsRoute: typeof ProjectsRoute
   ResearchRoute: typeof ResearchRoute
@@ -204,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CricketRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/leadership': {
       id: '/leadership'
       path: '/leadership'
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityRoute: CommunityRoute,
   ContactRoute: ContactRoute,
   CricketRoute: CricketRoute,
+  GalleryRoute: GalleryRoute,
   LeadershipRoute: LeadershipRoute,
   ProjectsRoute: ProjectsRoute,
   ResearchRoute: ResearchRoute,

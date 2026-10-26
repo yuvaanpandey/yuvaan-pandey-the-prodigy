@@ -6,7 +6,7 @@ export const Route = createFileRoute("/achievements")({
   head: () => ({
     meta: [
       { title: "Achievements — Yuvaan Pandey" },
-      { name: "description", content: "Academic and athletic honours — Sigma Xi, SMO Platinum, Phoenix Roll of Honour, film festival awards and more." },
+      { name: "description", content: "Academic and athletic honours — Sigma Xi, Grade 11 Academic Awards, SMO Platinum, Phoenix Roll of Honour, CREST Gold, film festival awards and more." },
     ],
   }),
   component: () => (

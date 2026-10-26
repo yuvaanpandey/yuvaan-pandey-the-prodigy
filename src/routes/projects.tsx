@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Page } from "@/components/Page";
-import { Projects } from "@/components/sections";
+import { Projects, AwaazDo, Testimonials } from "@/components/sections";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -12,6 +12,8 @@ export const Route = createFileRoute("/projects")({
   component: () => (
     <Page>
       <Projects />
+      <AwaazDo />
+      <Testimonials />
     </Page>
   ),
 });
