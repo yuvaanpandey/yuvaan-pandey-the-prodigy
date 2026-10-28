@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 const links = [
   { to: "/about", label: "About" },
   { to: "/achievements", label: "Achievements" },
-  { to: "/leadership", label: "Leadership" },
   { to: "/research", label: "Research" },
+  { to: "/leadership", label: "Leadership" },
+  { to: "/community", label: "Impact" },
   { to: "/projects", label: "Projects" },
   { to: "/cricket", label: "Cricket" },
-  { to: "/community", label: "Community" },
   { to: "/gallery", label: "Gallery" },
   { to: "/resume", label: "Résumé" },
   { to: "/contact", label: "Contact" },

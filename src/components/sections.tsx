@@ -32,11 +32,12 @@ export function Hero() {
           </h1>
           <Reveal delay={0.4} className="mt-10 max-w-xl">
             <p className="font-display italic text-2xl md:text-3xl text-ink/85 leading-snug">
-              Student Athlete. Sports Analytics Researcher. National Cricketer. Entrepreneur. Future Builder.
+              Scholar. Researcher. Leader. Changemaker. Singapore Men's National Team cricketer.
             </p>
             <p className="mt-6 type-body max-w-lg">
-              Combining elite sport, academic excellence, research, leadership and entrepreneurship
-              to create impact on and beyond the field.
+              IB Diploma student at UWCSEA Dover with 10/10 Grade 7s at IGCSE and three Grade 11 Academic Awards.
+              Elected to Sigma Xi for original research, published at icSPORTS 2026, and 1st place at the
+              Wharton Moneyball Academy.
             </p>
           </Reveal>
           <Reveal delay={0.6} className="mt-10 flex flex-wrap items-center gap-6">
@@ -84,7 +85,7 @@ export function Hero() {
 
 /* ---------------- MARQUEE ---------------- */
 export function Marquee() {
-  const items = ["Singapore National Cricket", "UWCSEA Dover", "Sports Analytics", "Sigma Xi", "icSPORTS 2026", "CREST Gold × 2", "SMO Platinum", "Wharton Moneyball Academy", "Odisha FC", "Cricscore+ × CricHeroes", "Stories From The Stumps", "Awaaz Do", "Ummeed Global Concern", "UN Night Bhangra"];
+  const items = ["10/10 Grade 7s · IGCSE", "Grade 11 Academic Awards × 3", "SMO Platinum", "Sigma Xi", "icSPORTS 2026", "Wharton Moneyball · 1st Place", "CREST Gold × 2", "Chair, Ummeed Global Concern", "Awaaz Do · Best Documentary × 4", "Cricscore+ × CricHeroes", "Singapore Men's National Team"];
   return (
     <section aria-hidden className="border-y border-border py-6 overflow-hidden marquee-fade">
       <motion.div
@@ -102,13 +103,75 @@ export function Marquee() {
   );
 }
 
+/* ---------------- PILLARS ---------------- */
+export function Pillars() {
+  const pillars = [
+    {
+      k: "Scholar",
+      to: "/about",
+      points: ["10/10 Grade 7s at IGCSE · 6/6 A*", "Grade 11 Academic Awards in Physics, SEHS HL and Spanish B", "SMO Platinum · 99th percentile, Additional Mathematics"],
+    },
+    {
+      k: "Researcher",
+      to: "/research",
+      points: ["Elected Associate Member of Sigma Xi, 2026", "Published in NHSJS; presented at icSPORTS 2026", "1st Place, Wharton Moneyball Academy research competition"],
+    },
+    {
+      k: "Leader",
+      to: "/leadership",
+      points: ["Vice-Captain, Singapore U16 National Team", "Student Leadership Team, SSEP: Certificate of Leadership", "Producer, UN Night Bhangra"],
+    },
+    {
+      k: "Changemaker",
+      to: "/community",
+      points: ["Chair, Ummeed Global Concern: $2,000+ raised", "Awaaz Do: Best Documentary at 4 film festivals", "Cricscore+ adopted across 95 STEAM IT partner schools"],
+    },
+    {
+      k: "National Cricketer",
+      to: "/cricket",
+      points: ["Singapore Senior Men's National Team", "ACC Men's Premier Cup 2026, Kuala Lumpur", "Phoenix Roll of Honour, UWCSEA 2026"],
+    },
+  ];
+  return (
+    <section className="py-28 md:py-36 px-6 md:px-12">
+      <div className="mx-auto max-w-[1400px]">
+        <Reveal>
+          <span className="type-eyebrow">At a Glance</span>
+          <h2 className="type-h2 mt-6 max-w-3xl">Five threads, <em className="font-display">one person.</em></h2>
+        </Reveal>
+        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-border border border-border">
+          {pillars.map((p, i) => (
+            <Reveal key={p.k} delay={i * 0.05} className="h-full">
+              <Link to={p.to} className="group bg-white p-7 h-full flex flex-col transition-colors hover:bg-surface">
+                <div className="type-mono text-accent">{String(i + 1).padStart(2, "0")}</div>
+                <h3 className="font-serif text-2xl md:text-[28px] mt-4 leading-tight flex items-center justify-between gap-3">
+                  {p.k}
+                  <span className="text-accent transition-transform group-hover:translate-x-1">→</span>
+                </h3>
+                <ul className="mt-6 space-y-3">
+                  {p.points.map((pt) => (
+                    <li key={pt} className="relative pl-4 text-sm leading-relaxed text-ink/80">
+                      <span className="absolute left-0 top-[0.6em] size-1.5 rounded-full bg-accent" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------------- ABOUT ---------------- */
 export function About() {
   const stats = [
     { v: 10, suf: "/10", label: "Grade 7s — IGCSE" },
-    { v: 2.5, suf: "M+", label: "Content Views" },
-    { v: 140000, suf: "", label: "IPL Deliveries Analyzed" },
-    { v: 23, suf: "", label: "Wickets, SCA Adult Div" },
+    { v: 99, suf: "th", label: "Percentile, Additional Maths" },
+    { v: 3, suf: "", label: "Research Publications" },
+    { v: 2.5, suf: "M+", label: "Views for Blind Women's Cricket" },
   ];
   return (
     <section id="about" className="py-28 md:py-40 px-6 md:px-12">
@@ -118,15 +181,15 @@ export function About() {
             <Reveal>
               <span className="type-eyebrow">01 — About</span>
               <h2 className="type-h2 mt-6">
-                Beyond the <em className="font-display">scoreboard.</em>
+                Curiosity, rigour, <em className="font-display">impact.</em>
               </h2>
             </Reveal>
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
             <Reveal delay={0.1}>
               <p className="type-statement text-ink">
-                A Singapore national cricketer, IB student at UWCSEA, Olympiad mathematician,
-                published sports analytics researcher, founder, filmmaker, and community leader.
+                An IB Diploma student at UWCSEA Dover, Olympiad mathematician and published sports analytics
+                researcher — who also plays for Singapore's Men's National Cricket Team.
               </p>
               <div className="mt-10 grid sm:grid-cols-2 gap-8 type-body">
                 <p>
@@ -163,12 +226,12 @@ export function About() {
 /* ---------------- EXPLORE ---------------- */
 export const pages = [
   { to: "/about", label: "About", d: "Story, education and toolkit." },
-  { to: "/achievements", label: "Achievements", d: "Academic and athletic honours." },
+  { to: "/achievements", label: "Achievements", d: "Academic, research, leadership and sporting honours." },
+  { to: "/research", label: "Research", d: "IPL ball-tracking and Wharton Moneyball studies." },
   { to: "/leadership", label: "Leadership", d: "Captaincy, chairing and coordinating." },
-  { to: "/research", label: "Research", d: "IPL ball-tracking performance study." },
+  { to: "/community", label: "Impact", d: "Service and community work." },
   { to: "/projects", label: "Projects", d: "Cricscore+, Awaaz Do, internships." },
-  { to: "/cricket", label: "Cricket", d: "From school grounds to national colours." },
-  { to: "/community", label: "Community", d: "Sport as service." },
+  { to: "/cricket", label: "Cricket", d: "Singapore Men's National Team and the road there." },
   { to: "/gallery", label: "Gallery", d: "National colours, film sets and stage lights." },
   { to: "/resume", label: "Résumé", d: "The full résumé, on one page." },
 ] as const;
@@ -277,21 +340,46 @@ export function Education() {
 
 /* ---------------- ACHIEVEMENTS ---------------- */
 export function Achievements() {
-  const items = [
-    { t: "Sigma Xi Associate Member", d: "Elected in 2026 to the world's largest general scientific research honor society — membership by nomination only — for original research on ~140,000 IPL deliveries.", tall: true },
-    { t: "Grade 11 Academic Awards × 3", d: "Physics, Sports, Exercise & Health Science (HL) and Spanish B SL, UWCSEA 2026 — for the highest academic attainment in Grade 11.", tall: false },
-    { t: "SMO Platinum", d: "Singapore Mathematical Olympiad — top student mathematicians nationwide.", tall: false },
-    { t: "Phoenix Roll of Honour", d: "Cricket, UWCSEA Dover 2026. One of 3 students selected across the cricket program.", tall: false },
-    { t: "Best Documentary × 4", d: "Awaaz Do — Kookai, Blue Bird, Asian Independent and Rameshwaram International Film Festivals. Best Director at Sundarban and Rameshwaram; Outstanding Achievement at Sundarban.", tall: true },
-    { t: "Published at icSPORTS 2026", d: "Follow-up ball-tracking manuscript accepted and presented in October 2026 — one of the only high schoolers to publish at the conference.", tall: false },
-    { t: "1st Place, Wharton Moneyball Academy", d: "Research competition, University of Pennsylvania, July 2026.", tall: false },
-    { t: "CREST Gold Award × 2", d: "For the IPL ball-tracking study and the Cricscore+ platform.", tall: false },
-    { t: "Player of the Final & Best Bowler", d: "SCA JID U15 League 2024 — including a five-wicket semi-final haul and a match-winning final.", tall: true },
-    { t: "KUMON Math Completion at 13", d: "Among the youngest completers in Singapore — seven years ahead of grade.", tall: false },
-    { t: "Team MVP", d: "KRS Tour to Jamshedpur 2023–24 — consistent high-impact play.", tall: false },
-    { t: "Two-time MPL Champion", d: "MPL Junior League, UWCSEA.", tall: false },
-    { t: "GCSE PE Academic Award", d: "Sole recipient — highest academic performance across course.", tall: false },
-    { t: "National Cricket Representation", d: "Singapore U16 (Vice-Captain), U19 and Senior Men's National Team — including the ACC Men's Premier Cup 2026 in Kuala Lumpur.", tall: true },
+  const groups = [
+    {
+      g: "Academic Honours",
+      items: [
+        { t: "Grade 11 Academic Awards × 3", d: "Physics, Sports, Exercise & Health Science (HL) and Spanish B SL, UWCSEA 2026 — for the highest academic attainment in Grade 11." },
+        { t: "IGCSE: 10/10 Grade 7s · 6/6 A*", d: "Top school grade in every subject. Additional Mathematics 99th percentile; Mathematics, Economics and Co-ordinated Science 97th." },
+        { t: "IGCSE Certificates of Commendation", d: "Additional Mathematics, Economics (×2) and Coordinated Sciences — for high achievement and consistent top performance." },
+        { t: "GCSE PE Academic Award", d: "Sole recipient — highest academic performance across the course." },
+        { t: "SMO Platinum", d: "Singapore Mathematical Olympiad — among the top student mathematicians nationwide." },
+        { t: "KUMON Math Completion at 13", d: "Among the youngest completers in Singapore — seven years ahead of grade." },
+      ],
+    },
+    {
+      g: "Research",
+      items: [
+        { t: "Sigma Xi Associate Member", d: "Elected in 2026 to the world's largest general scientific research honor society — membership by nomination only — for original research on ~140,000 IPL deliveries." },
+        { t: "Published at icSPORTS 2026", d: "Follow-up ball-tracking manuscript accepted and presented in October 2026 — one of the only high schoolers to publish at the conference." },
+        { t: "1st Place, Wharton Moneyball Academy", d: "Research competition, University of Pennsylvania, July 2026." },
+        { t: "CREST Gold Award × 2", d: "For the IPL ball-tracking study and the Cricscore+ platform." },
+      ],
+    },
+    {
+      g: "Leadership & Impact",
+      items: [
+        { t: "SSEP Certificate of Leadership", d: "Student Leadership Team for a program that grew to 250+ students, 60+ teams and 45 mentors in 2026." },
+        { t: "Chair, Ummeed Global Concern", d: "Leading UWCSEA's service initiative for children with developmental disabilities in Mumbai; $2,000+ raised." },
+        { t: "Best Documentary × 4", d: "Awaaz Do — Kookai, Blue Bird, Asian Independent and Rameshwaram International Film Festivals. Best Director at Sundarban and Rameshwaram; Outstanding Achievement at Sundarban." },
+        { t: "2.5M+ Views for Blind Women's Cricket", d: "Stories from the Stumps with CABI — the first and only high schooler to promote the first Blind Women's T20 World Cup." },
+      ],
+    },
+    {
+      g: "Cricket & Sport",
+      items: [
+        { t: "Singapore National Team", d: "Senior Men's National Team — including the ACC Men's Premier Cup 2026 in Kuala Lumpur — plus U19 and U16 (Vice-Captain)." },
+        { t: "Phoenix Roll of Honour", d: "Cricket, UWCSEA Dover 2026. One of 3 students selected across the cricket program." },
+        { t: "Player of the Final & Best Bowler", d: "SCA JID U15 League 2024 — including a five-wicket semi-final haul and a match-winning final." },
+        { t: "Team MVP", d: "KRS Tour to Jamshedpur 2023–24 — consistent high-impact play." },
+        { t: "Two-time MPL Champion", d: "MPL Junior League, UWCSEA." },
+      ],
+    },
   ];
   const certificates = [
     media.crestResearch, media.crestCricscore, media.awardBlueBird, media.awardAiffDoc,
@@ -305,22 +393,27 @@ export function Achievements() {
             <span className="type-eyebrow">03 — Awards</span>
             <h2 className="type-h2 mt-6">Recognition.</h2>
           </div>
-          <p className="type-body max-w-md">A selection of academic and athletic honours that have shaped the journey.</p>
+          <p className="type-body max-w-md">Academic, research, leadership and sporting honours, grouped by area.</p>
         </Reveal>
 
-        <div className="mt-16 columns-1 sm:columns-2 lg:columns-3 gap-6 [column-fill:_balance]">
-          {items.map((it, i) => (
-            <Reveal key={it.t} delay={i * 0.04} className="mb-6 break-inside-avoid">
-              <article className={`group relative border border-border p-7 ${it.tall ? "min-h-[260px]" : "min-h-[180px]"} flex flex-col justify-between transition-colors hover:bg-ink hover:text-white hover:border-ink`}>
-                <div className="type-mono opacity-60">№ {String(i + 1).padStart(2, "0")}</div>
-                <div>
-                  <h3 className="font-serif text-2xl md:text-[28px] leading-tight">{it.t}</h3>
-                  <p className="mt-3 text-sm leading-relaxed opacity-80">{it.d}</p>
-                </div>
-              </article>
+        {groups.map((grp, gi) => (
+          <div key={grp.g} className="mt-20">
+            <Reveal className="flex items-baseline gap-6 border-t border-ink/15 pt-6 mb-8">
+              <span className="font-serif italic text-accent text-2xl">{String(gi + 1).padStart(2, "0")}</span>
+              <h3 className="font-serif text-3xl md:text-4xl">{grp.g}</h3>
             </Reveal>
-          ))}
-        </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {grp.items.map((it, i) => (
+                <Reveal key={it.t} delay={i * 0.04} className="h-full">
+                  <article className="group border border-border p-7 h-full min-h-[180px] flex flex-col justify-end transition-colors hover:bg-ink hover:text-white hover:border-ink">
+                    <h4 className="font-serif text-2xl leading-tight">{it.t}</h4>
+                    <p className="mt-3 text-sm leading-relaxed opacity-80">{it.d}</p>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        ))}
 
         <Reveal className="mt-24 border-t border-border pt-12">
           <span className="type-eyebrow">Certificates</span>
@@ -917,8 +1010,8 @@ export function Community() {
     <section id="community" className="bg-surface py-28 md:py-40 px-6 md:px-12">
       <div className="mx-auto max-w-[1400px]">
         <Reveal>
-          <span className="type-eyebrow">08 — Community</span>
-          <h2 className="type-h2 mt-6 max-w-3xl">Sport as <em className="font-display">service.</em></h2>
+          <span className="type-eyebrow">08 — Impact</span>
+          <h2 className="type-h2 mt-6 max-w-3xl">Showing up <em className="font-display">for others.</em></h2>
         </Reveal>
 
         <div className="mt-16 grid md:grid-cols-3 gap-6">

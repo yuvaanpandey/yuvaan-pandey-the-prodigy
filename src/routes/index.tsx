@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Page } from "@/components/Page";
-import { Hero, Marquee, About, Testimonials, Explore } from "@/components/sections";
+import { Hero, Marquee, Pillars, About, Testimonials, Explore } from "@/components/sections";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Yuvaan Pandey — Student Athlete, Researcher, Cricketer" },
-      { name: "description", content: "Singapore-based student athlete, sports analytics researcher, national cricketer, and entrepreneur. Combining elite sport, research and leadership to create impact." },
+      { title: "Yuvaan Pandey — Scholar, Researcher, Singapore National Cricketer" },
+      { name: "description", content: "IB Diploma student at UWCSEA Dover, Sigma Xi–elected sports analytics researcher, community leader and Singapore Men's National Team cricketer." },
       { property: "og:title", content: "Yuvaan Pandey — Singapore" },
-      { property: "og:description", content: "Combining elite sport, academic excellence, research and entrepreneurship to create impact on and beyond the field." },
+      { property: "og:description", content: "Scholar, researcher, leader and changemaker — and a Singapore Men's National Team cricketer." },
     ],
   }),
   component: Home,
@@ -19,6 +19,7 @@ function Home() {
     <Page>
       <Hero />
       <Marquee />
+      <Pillars />
       <About />
       <Testimonials />
       <Explore />
