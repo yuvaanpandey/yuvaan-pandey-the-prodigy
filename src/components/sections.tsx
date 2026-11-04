@@ -45,9 +45,6 @@ export function Hero() {
               <span className="link-underline">Explore the work</span>
               <span className="size-9 rounded-full bg-ink text-white flex items-center justify-center transition-transform group-hover:translate-x-1">↓</span>
             </a>
-            <Link to="/resume" className="link-underline text-sm tracking-wide">
-              View résumé
-            </Link>
             <Link to="/contact" className="link-underline text-sm tracking-wide text-muted-foreground">
               Get in touch
             </Link>
@@ -233,7 +230,6 @@ export const pages = [
   { to: "/projects", label: "Projects", d: "Cricscore+, Awaaz Do, internships." },
   { to: "/cricket", label: "Cricket", d: "Singapore Men's National Team and the road there." },
   { to: "/gallery", label: "Gallery", d: "National colours, film sets and stage lights." },
-  { to: "/resume", label: "Résumé", d: "The full résumé, on one page." },
 ] as const;
 
 export function Explore() {

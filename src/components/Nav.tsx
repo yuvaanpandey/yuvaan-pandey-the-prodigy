@@ -10,7 +10,6 @@ const links = [
   { to: "/projects", label: "Projects" },
   { to: "/cricket", label: "Cricket" },
   { to: "/gallery", label: "Gallery" },
-  { to: "/resume", label: "Résumé" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
