@@ -8,6 +8,12 @@ import { media } from "@/lib/media";
 import explainerPdf from "@/assets/docs/wicket-hotspot-explainer.pdf?url";
 import paperPdf from "@/assets/docs/good-length-outside-off.pdf?url";
 
+const links = {
+  goodLength: "https://wsb.wharton.upenn.edu/is-a-good-length-the-most-dangerous-length-context-adjusted-wicket-rates-from-ipl-ball-tracking-data/",
+  playingBooked: "https://wsb.wharton.upenn.edu/the-price-of-playing-booked-yellow-cards-and-cdm-value-in-la-liga/",
+  icSports: "https://www.scitepress.org/PublicationsDetail.aspx?ID=yzzNkL2OeM4=&t=1",
+};
+
 /* ---------------- HERO ---------------- */
 export function Hero() {
   const ref = useRef<HTMLDivElement>(null);
@@ -82,7 +88,7 @@ export function Hero() {
 
 /* ---------------- MARQUEE ---------------- */
 export function Marquee() {
-  const items = ["10/10 Grade 7s · IGCSE", "Grade 11 Academic Awards × 3", "SMO Platinum", "Sigma Xi", "icSPORTS 2026", "Wharton Moneyball · 1st Place", "CREST Gold × 2", "Chair, Ummeed Global Concern", "Awaaz Do · Best Documentary × 4", "Cricscore+ × CricHeroes", "Singapore Men's National Team"];
+  const items = ["10/10 Grade 7s · IGCSE", "Grade 11 Academic Awards × 3", "SMO Platinum", "Sigma Xi", "icSPORTS 2026", "Wharton Sports Analytics Journal × 2", "Wharton Moneyball · 1st Place", "CREST Gold × 2", "Chair, Ummeed Global Concern", "Awaaz Do · 11 festivals, 4 countries", "LSESU Economics Essay · High Commendation", "Cricscore+ × CricHeroes", "Singapore Men's National Team"];
   return (
     <section aria-hidden className="border-y border-border py-6 overflow-hidden marquee-fade">
       <motion.div
@@ -111,7 +117,7 @@ export function Pillars() {
     {
       k: "Researcher",
       to: "/research",
-      points: ["Elected Associate Member of Sigma Xi, 2026", "Published in NHSJS; presented at icSPORTS 2026", "1st Place, Wharton Moneyball Academy research competition"],
+      points: ["Elected Associate Member of Sigma Xi, 2026", "Published in NHSJS, icSPORTS 2026 and the Wharton Sports Analytics Journal", "1st Place, Wharton Moneyball Academy research competition"],
     },
     {
       k: "Leader",
@@ -121,12 +127,12 @@ export function Pillars() {
     {
       k: "Changemaker",
       to: "/community",
-      points: ["Chair, Ummeed Global Concern: $2,000+ raised", "Awaaz Do: Best Documentary at 4 film festivals", "Cricscore+ adopted across 95 STEAM IT partner schools"],
+      points: ["Chair, Ummeed Global Concern 2025–26: SGD 2,500+ raised", "Awaaz Do: 11 festivals in 4 countries, Best Documentary at 4", "Cricscore+ adopted across 95 STEAM IT partner schools"],
     },
     {
       k: "National Cricketer",
       to: "/cricket",
-      points: ["Singapore Senior Men's National Team", "ACC Men's Premier Cup 2026, Kuala Lumpur", "Phoenix Roll of Honour, UWCSEA 2026"],
+      points: ["Singapore Senior Men's National Team", "Singapore U19 squad, ICC U19 World Cup Division 2 Asia Qualifier, Jan 2027", "ACC Men's Premier Cup 2026, Kuala Lumpur", "Phoenix Roll of Honour, UWCSEA 2026"],
     },
   ];
   return (
@@ -167,7 +173,7 @@ export function About() {
   const stats = [
     { v: 10, suf: "/10", label: "Grade 7s — IGCSE" },
     { v: 99, suf: "th", label: "Percentile, Additional Maths" },
-    { v: 3, suf: "", label: "Research Publications" },
+    { v: 4, suf: "", label: "Research Publications" },
     { v: 2.5, suf: "M+", label: "Views for Blind Women's Cricket" },
   ];
   return (
@@ -196,7 +202,7 @@ export function About() {
                   curiosity, preparation, and the courage to commit.
                 </p>
                 <p>
-                  Off the field I build tools for grassroots cricketers, chair a service initiative for children with
+                  Off the field I build tools for grassroots cricketers, have chaired a service initiative for children with
                   developmental disabilities, and tell stories about the athletes the game forgets — most recently in
                   the award-winning documentary <span className="text-ink">Awaaz Do</span>.
                 </p>
@@ -345,14 +351,16 @@ export function Achievements() {
         { t: "IGCSE Certificates of Commendation", d: "Additional Mathematics, Economics (×2) and Coordinated Sciences — for high achievement and consistent top performance." },
         { t: "GCSE PE Academic Award", d: "Sole recipient — highest academic performance across the course." },
         { t: "SMO Platinum", d: "Singapore Mathematical Olympiad — among the top student mathematicians nationwide." },
+        { t: "LSESU Economics Essay Competition", d: "High Commendation — scored 68/100 in a field of nearly 4,000 submissions." },
         { t: "KUMON Math Completion at 13", d: "Among the youngest completers in Singapore — seven years ahead of grade." },
       ],
     },
     {
       g: "Research",
       items: [
-        { t: "Sigma Xi Associate Member", d: "Elected in 2026 to the world's largest general scientific research honor society — membership by nomination only — for original research on ~140,000 IPL deliveries." },
-        { t: "Published at icSPORTS 2026", d: "Follow-up ball-tracking manuscript accepted and presented in October 2026 — one of the only high schoolers to publish at the conference." },
+        { t: "Sigma Xi Associate Member", d: "Elected in 2026 to the world's largest general scientific research honor society — membership by nomination only — as one of few high school students internationally, for original research on ~140,000 IPL deliveries." },
+        { t: "Wharton Sports Analytics Journal × 2", d: "Fall 2026 — the solo paper “Is a Good Length the Most Dangerous Length?” and the Moneyball team study “The Price of Playing Booked.”" },
+        { t: "Presented at icSPORTS 2026", d: "Follow-up ball-tracking paper presented in October 2026 and published in the conference proceedings (pp. 163–170)." },
         { t: "1st Place, Wharton Moneyball Academy", d: "Research competition, University of Pennsylvania, July 2026." },
         { t: "CREST Gold Award × 2", d: "For the IPL ball-tracking study and the Cricscore+ platform." },
       ],
@@ -360,9 +368,10 @@ export function Achievements() {
     {
       g: "Leadership & Impact",
       items: [
-        { t: "SSEP Certificate of Leadership", d: "Student Leadership Team for a program that grew to 250+ students, 60+ teams and 45 mentors in 2026." },
-        { t: "Chair, Ummeed Global Concern", d: "Leading UWCSEA's service initiative for children with developmental disabilities in Mumbai; $2,000+ raised." },
+        { t: "SSEP Certificate of Leadership", d: "Student Leadership Team. Helped scale the program from 100 to 280+ founders and 17 to 65+ ventures." },
+        { t: "Chair, Ummeed Global Concern", d: "Nov 2025 – Jun 2026. Led a 15-member team in UWCSEA's service initiative for children with developmental disabilities in Mumbai; SGD 2,500+ raised." },
         { t: "Best Documentary × 4", d: "Awaaz Do — Kookai, Blue Bird, Asian Independent and Rameshwaram International Film Festivals. Best Director at Sundarban and Rameshwaram; Outstanding Achievement at Sundarban." },
+        { t: "11 Festivals in 4 Countries", d: "Awaaz Do — including the Abhijaat Award (Dec 2026), Honorable Mention at the Kenya International Sports Film Festival (Nov 2026) and Official Selections in France, the US and India." },
         { t: "2.5M+ Views for Blind Women's Cricket", d: "Stories from the Stumps with CABI — the first and only high schooler to promote the first Blind Women's T20 World Cup." },
       ],
     },
@@ -370,6 +379,7 @@ export function Achievements() {
       g: "Cricket & Sport",
       items: [
         { t: "Singapore National Team", d: "Senior Men's National Team — including the ACC Men's Premier Cup 2026 in Kuala Lumpur — plus U19 and U16 (Vice-Captain)." },
+        { t: "ICC U19 World Cup Qualifier Squad", d: "Selected for Singapore U19 — ICC U19 Men's Cricket World Cup Division 2 Asia Qualifier, 11–24 January 2027." },
         { t: "Phoenix Roll of Honour", d: "Cricket, UWCSEA Dover 2026. One of 3 students selected across the cricket program." },
         { t: "Player of the Final & Best Bowler", d: "SCA JID U15 League 2024 — including a five-wicket semi-final haul and a match-winning final." },
         { t: "Team MVP", d: "KRS Tour to Jamshedpur 2023–24 — consistent high-impact play." },
@@ -429,9 +439,9 @@ export function Leadership() {
     { role: "Vice Captain", org: "Singapore U16 National Cricket Team", date: "Jun–Jul 2025", impact: "Led team to runner-up finish in ACC East Zone Cup. Tournament's 2nd highest wicket-taker." },
     { role: "Captain", org: "Knight Riders Sports U15", date: "Nov 2024", impact: "Led team to finals in nationwide SCA JID U15 League. Player of the Final + Best Bowler of Tournament." },
     { role: "Co-Captain", org: "UWCSEA U16A Basketball", date: "2024 — 2025", impact: "On-court leadership and team coordination across league and inter-school competitions." },
-    { role: "Chair", org: "Ummeed Global Concern", date: "Nov 2025 — Present", impact: "Lead service initiative supporting children with developmental disabilities in Mumbai." },
-    { role: "Producer", org: "UN Night Bhangra · UWCSEA", date: "2026", impact: "Produced the Bhangra performance for UWCSEA's UN Night, a year after dancing in it as a performer in 2025." },
-    { role: "Workshop & Event Coordinator", org: "Socially Sustainable Entrepreneurship Program", date: "2025 — Present", impact: "Student Leadership Team for a program that grew from 100+ students and 17 teams (2025) to 250+ students, 60+ teams and 45 mentors (2026). Coordinate workshop speakers, the Launch and the Shark Tank Capstone. Awarded the SSEP Certificate of Leadership." },
+    { role: "Chair", org: "Ummeed Global Concern", date: "Nov 2025 — Jun 2026", impact: "Led a 15-member team in a service initiative supporting children with developmental disabilities in Mumbai. Raised SGD 2,500+." },
+    { role: "Producer", org: "UN Night Bhangra · UWCSEA", date: "2026", impact: "Produced the Bhangra performance for UWCSEA's UN Night, which raised SGD 200K+, a year after dancing in it as a performer in 2025." },
+    { role: "Workshop & Event Coordinator", org: "Socially Sustainable Entrepreneurship Program", date: "2025 — Present", impact: "Student Leadership Team. Helped scale the program from 100 to 280+ founders and 17 to 65+ ventures. Coordinate workshop speakers, the Launch and the Shark Tank Capstone. Awarded the SSEP Certificate of Leadership." },
     { role: "Chief Financial Officer", org: "SSEP · Community Creators School Team", date: "2024 — 2025", impact: "Built the full financial plan for an accessible community basketball league — budgets, cost projections and trade-offs between inclusion and sustainability." },
   ];
   return (
@@ -502,6 +512,44 @@ export function Research() {
     { k: "Situation only", d: "Pace or spin, stage of innings, score", v: 1.61 },
     { k: "Both", d: "Location + situation", v: 1.72 },
   ];
+  const publications = [
+    {
+      venue: "Wharton Sports Analytics Journal",
+      date: "3 December 2026 · Fall 2026",
+      title: "Is a Good Length the Most Dangerous Length?",
+      authors: "Yuvaan Pandey",
+      finding: "No: once match situation is accounted for, very short (5.60%) and full balls (5.52%) take wickets most often, while a good length (4.89%) sits close to the 4.68% average.",
+      href: links.goodLength,
+      cta: "Read in the journal",
+    },
+    {
+      venue: "Wharton Sports Analytics Journal",
+      date: "Fall 2026 · Moneyball team study",
+      title: "The Price of Playing Booked",
+      authors: "Harish Anand, Theodore Kim, Milo Lin, Alexandre Meiler and Yuvaan Pandey",
+      finding: "Booked defensive midfielders contest fewer duels but win more of them, so a first yellow card alone does not justify a substitution.",
+      href: links.playingBooked,
+      cta: "Read in the journal",
+    },
+    {
+      venue: "icSPORTS 2026",
+      date: "Presented October 2026 · Proceedings pp. 163–170",
+      title: "Does the “Good Length, Outside Off” Wicket Hotspot Survive Match Context?",
+      authors: "Yuvaan Pandey",
+      finding: "The hotspot is real but modest, at about 13% above average; game situation predicts wickets 36% better than location. The work also produced a free coaching tool that suggests where to bowl.",
+      href: links.icSports,
+      cta: "View in the proceedings",
+    },
+    {
+      venue: "National High School Journal of Science",
+      date: "NHSJS",
+      title: "Does “Good Length Outside Off” Really Work?",
+      authors: "Yuvaan Pandey",
+      finding: "Good-length balls took wickets 4.97% of the time, against 5.78% for full balls and 6.61% for very short balls and bouncers.",
+      href: paperPdf,
+      cta: "Read the paper (PDF)",
+    },
+  ];
   return (
     <section id="research" className="py-28 md:py-40 px-6 md:px-12">
       <div className="mx-auto max-w-[1400px]">
@@ -558,7 +606,9 @@ export function Research() {
             <p className="type-body mt-6">
               It does — but only a little. Balls in the zone take wickets <span className="text-ink">5.3%</span> of the time
               against <span className="text-ink">4.7%</span> for an average ball, even though the situation alone predicts slightly
-              fewer. The biggest single factor is timing: wickets are roughly twice as likely in the closing overs.
+              fewer. The hotspot is about <span className="text-ink">13% above average</span>, while the game situation predicts wickets
+              <span className="text-ink"> 36% better</span> than location does (average precision). The biggest single factor is timing:
+              wickets are roughly twice as likely in the closing overs.
             </p>
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-7">
@@ -607,7 +657,7 @@ export function Research() {
 
         <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
           {[
-            { k: "Published", v: "National High School Journal of Science" },
+            { k: "Published", v: "NHSJS, icSPORTS proceedings and Wharton Sports Analytics Journal" },
             { k: "Presented", v: "icSPORTS Conference, October 2026" },
             { k: "Recognised", v: "Sigma Xi Associate Membership, 2026" },
             { k: "Awarded", v: "CREST Gold Award" },
@@ -617,6 +667,33 @@ export function Research() {
               <div className="font-serif text-xl mt-2">{p.v}</div>
             </Reveal>
           ))}
+        </div>
+
+        <div className="mt-28 border-t border-border pt-16">
+          <Reveal>
+            <h3 className="font-serif text-3xl md:text-4xl">Publications</h3>
+          </Reveal>
+          <div className="mt-10">
+            {publications.map((p) => (
+              <Reveal key={p.title}>
+                <article className="grid grid-cols-12 gap-x-6 gap-y-4 py-8 border-t border-ink/15">
+                  <div className="col-span-12 md:col-span-3">
+                    <div className="type-mono text-accent">{p.venue}</div>
+                    <div className="mt-2 text-sm text-muted-foreground">{p.date}</div>
+                  </div>
+                  <div className="col-span-12 md:col-span-9">
+                    <h4 className="font-serif text-2xl leading-tight">{p.title}</h4>
+                    <p className="mt-2 text-sm text-muted-foreground">{p.authors}</p>
+                    <p className="mt-4 type-body">{p.finding}</p>
+                    <a href={p.href} target="_blank" rel="noreferrer" className="mt-4 inline-block link-underline text-sm tracking-wide">
+                      {p.cta} ↗
+                    </a>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+            <div className="border-t border-ink/15" />
+          </div>
         </div>
 
         <div className="mt-28 grid lg:grid-cols-12 gap-12 items-start border-t border-border pt-16">
@@ -630,7 +707,10 @@ export function Research() {
               the team built an expected-goals model and a regression that prices every on-ball action in xG — then compared each
               player's booked and unbooked minutes.
             </p>
-            <p className="mt-4 text-sm text-muted-foreground">With Harish Anand, Theodore Kim, Milo Lin and Alexandre Meiler · 1st place, research competition.</p>
+            <p className="mt-4 text-sm text-muted-foreground">By Harish Anand, Theodore Kim, Milo Lin, Alexandre Meiler and Yuvaan Pandey · 1st place, research competition.</p>
+            <a href={links.playingBooked} target="_blank" rel="noreferrer" className="mt-6 inline-block link-underline text-sm tracking-wide">
+              Read in the Wharton Sports Analytics Journal ↗
+            </a>
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-7">
             <div className="grid grid-cols-3 gap-6">
@@ -706,39 +786,39 @@ export function PitchHeatmap() {
 export function Projects() {
   const projects = [
     {
-      tag: "Founder",
+      tag: "Founder · Since Nov 2023",
       title: "Cricscore+",
       desc: "Cricket scoring and analytics platform for grassroots players. Adopted by STEAM IT Foundation across 95 partner schools, supporting 500+ student-athletes. CREST Gold Award. Now in a product and analytics collaboration with CricHeroes — 50M+ cricketers — where its Efficiency Score, combined with CricHeroes' Pressure Index and Impact Score, reached the predictive accuracy of their MVP 2.0.",
       stack: ["Python", "Firebase", "Flutter", "Flask"],
     },
     {
-      tag: "Creator & Podcaster",
+      tag: "Creator & Podcaster · Since Jan 2025",
       title: "Stories From The Stumps",
-      desc: "Partnership with the Cricket Association for the Blind in India. First and only high schooler to promote the first Blind Women's T20 World Cup — 2.5M+ views, interviews with players, captains and coaches from 6 countries.",
+      desc: "Podcast launched in January 2025, growing out of work with the Cricket Association for the Blind in India (CABI) since January 2024. First and only high schooler to promote the first Blind Women's T20 World Cup — 2.5M+ views, interviews with players, captains and coaches from 6 countries.",
       stack: ["Podcast", "Advocacy", "Interviews", "Social"],
     },
     {
-      tag: "Producer & Director",
+      tag: "Producer & Director · Dec 2025",
       title: "Awaaz Do",
-      desc: "“The World Will Listen” — a documentary on the Indian Blind Women's Cricket Team. Best Documentary at 4 international film festivals, Best Director at Sundarban and Rameshwaram, selected for Jagran Film Festival.",
+      desc: "“The World Will Listen” — a documentary on the Indian Blind Women's Cricket Team. Recognised at 11 festivals in 4 countries: Best Documentary at 4, Best Director at Sundarban and Rameshwaram, and the Abhijaat Award in December 2026.",
       stack: ["Documentary", "Fundraising", "Awareness"],
     },
     {
       tag: "1st Place · Research Competition",
       title: "Wharton Moneyball Academy",
-      desc: "Three-week sports analytics program at the University of Pennsylvania. Team study on what a first yellow card costs a La Liga defensive midfielder, built on an expected-goals model and xG-weighted action values. Published in Rookie Review; expansion submitted to the Wharton Sports Analytics Journal.",
+      desc: "Three-week sports analytics program at the University of Pennsylvania. Team study on what a first yellow card costs a La Liga defensive midfielder, built on an expected-goals model and xG-weighted action values. Published in the Wharton Sports Analytics Journal, Fall 2026.",
       stack: ["R", "xG Modelling", "Regression", "Wyscout"],
     },
     {
-      tag: "Data Analyst Intern",
+      tag: "Data Analyst Intern, Scouting & Performance · Apr–Jun 2025",
       title: "Odisha FC · Indian Super League",
-      desc: "Two seasons (2023–25) across 7 positions for the Performance Analysis & Scouting department. Position-specific ranking models (1,000-minute threshold, per-90 metrics, custom ratios, weighted scoring) delivered the best player per position, a ball-playing centre-back model and the league's most creative attacking midfielders.",
+      desc: "Two seasons (2023–25) across 7 positions for the Performance Analysis & Scouting department. Position-specific ranking models (1,000-minute threshold, per-90 metrics, custom ratios, weighted scoring) delivered the best player per position, a ball-playing centre-back model and the league's most creative attacking midfielders. Report still referenced internally.",
       stack: ["Wyscout", "Ranking Models", "Excel", "XLOOKUP"],
     },
     {
       tag: "Operations Intern",
       title: "Bank of India · Staff Training College, Noida",
-      desc: "Coordinated daily operations for 130+ trainees across 7 concurrent classrooms. Resolved a disruption affecting 80+ trainees unprompted; designed a two-lane check-in system that cut peak waits 15–20% and a coordination grid still used after he left.",
+      desc: "Coordinated daily operations for 130+ trainees across 7 concurrent classrooms. Rerouted 80+ trainees during a scheduling disruption, unprompted; designed a two-lane check-in system and coordination grid that made waits 15–20% shorter. The system is still in use.",
       stack: ["Operations", "Process Design", "Scheduling"],
     },
   ];
@@ -754,7 +834,7 @@ export function Projects() {
           {projects.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.05}>
               <article className="bg-ink p-8 md:p-12 h-full flex flex-col justify-between min-h-[360px] group">
-                <div className="flex items-center justify-between type-mono text-white/50">
+                <div className="flex items-start justify-between gap-6 type-mono text-white/50">
                   <span>{p.tag}</span>
                   <span>0{i + 1}</span>
                 </div>
@@ -782,7 +862,9 @@ export function AwaazDo() {
     { a: "Best Documentary", f: "Kookai IFF · Blue Bird FF · Asian Independent FF · Rameshwaram IFF" },
     { a: "Best Director", f: "Sundarban IFF · Rameshwaram IFF · Finalist, Asian Independent FF" },
     { a: "Outstanding Achievement", f: "Documentary — Sundarban IFF" },
-    { a: "Official Screening", f: "Jagran Film Festival" },
+    { a: "Abhijaat Award", f: "December 2026" },
+    { a: "Honorable Mention", f: "Kenya International Sports Film Festival · November 2026" },
+    { a: "Official Selection", f: "Beausoleil Côte d'Azur FICTS Festival, France (April 2027) · KIDS FIRST!, US · Madurai, India · Jagran Film Festival" },
   ];
   return (
     <section id="awaaz-do" className="py-28 md:py-40 px-6 md:px-12">
@@ -800,7 +882,8 @@ export function AwaazDo() {
               Yuvaan's podcast and social series with the Cricket Association for the Blind in India around the first Blind
               Women's T20 World Cup.
             </p>
-            <div className="mt-10 grid sm:grid-cols-2 gap-px bg-border border border-border">
+            <p className="mt-10 font-serif text-2xl md:text-3xl">11 festivals in 4 countries.</p>
+            <div className="mt-6 grid sm:grid-cols-2 gap-px bg-border border border-border">
               {laurels.map((l) => (
                 <div key={l.a} className="bg-white p-6">
                   <div className="font-serif text-2xl">{l.a}</div>
@@ -896,6 +979,7 @@ export function Cricket() {
     { y: "Feb 2026", t: "Singapore National Men's Team", d: "Singa Select XI vs KIOC Men's Tour of Singapore Series." },
     { y: "2026", t: "Senior Men's National Squad", d: "Asia Pacific Cricket Champions Trophy. U19 HPP Member. Phoenix Roll of Honour." },
     { y: "Aug 2026", t: "ACC Men's Premier Cup, Kuala Lumpur", d: "Selected for the Singapore National Men's Team — training camp from 20 Aug, tournament 28 Aug – 13 Sep." },
+    { y: "Jan 2027", t: "Singapore U19 — ICC U19 World Cup Qualifier", d: "Selected for the ICC U19 Men's Cricket World Cup Division 2 Asia Qualifier, 11–24 January 2027." },
   ];
   const stats = [
     { v: 16, l: "Wickets, ACC East Zone Cup" },
@@ -993,12 +1077,12 @@ export function CricketGallery() {
 /* ---------------- COMMUNITY ---------------- */
 export function Community() {
   const items = [
-    { t: "Ummeed Global Concern", d: "Chair since Nov 2025, Officer 2024–25 (UWCSEA). Service supporting children with developmental disabilities in Mumbai — Down syndrome, autism." },
+    { t: "Ummeed Global Concern", d: "Chair, Nov 2025 – Jun 2026, leading a 15-member team; Officer 2024–25 (UWCSEA). Service supporting children with developmental disabilities in Mumbai — Down syndrome, autism." },
     { t: "Genesis Special School", d: "Coach-mentor for weekly integration sessions promoting empathy, inclusion and student reflection." },
     { t: "Volunteer Mathematics Tutor", d: "Weekly 1-on-1 instruction in arithmetic and logical reasoning for primary school students." },
   ];
   const metrics = [
-    { v: 2000, p: "$", suf: "+", l: "Raised for Ummeed" },
+    { v: 2500, suf: "+", l: "SGD Raised for Ummeed" },
     { v: 100, suf: "+", l: "Volunteer Hours" },
     { v: 3, l: "Community Programs" },
   ];
@@ -1025,8 +1109,8 @@ export function Community() {
         <Reveal className="mt-16 grid grid-cols-3 gap-6 border-t border-ink/15 pt-12">
           {metrics.map((m) => (
             <div key={m.l}>
-              <div className="font-serif text-4xl md:text-6xl">
-                {m.p ?? ""}<Counter to={m.v} suffix={m.suf ?? ""} />
+              <div className="font-serif text-3xl md:text-6xl">
+                <Counter to={m.v} suffix={m.suf ?? ""} />
               </div>
               <div className="mt-3 type-mono text-muted-foreground">{m.l}</div>
             </div>
